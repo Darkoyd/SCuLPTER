@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = 'simulador/';
@@ -10,3 +10,5 @@ mkdirSync(root + base + 'generado', { recursive: true });
 const r = spawnSync('scala-cli', ['package', '--power', '--server=false', '--js', '--js-module-kind', 'es', ...fuentes, base + 'scala/PuenteJS.scala', '-o', base + 'generado/interprete.js', '--force'], { cwd: root, stdio: 'inherit' });
 if (r.error) throw r.error;
 process.exitCode = r.status ?? 1;
+const destino = process.argv[2];
+if (r.status === 0 && destino) for (const d of ['index.html', 'estilos', 'fuentes', 'modelos', 'src', 'vendor', 'generado']) cpSync(root + base + d, root + destino + '/' + d, { recursive: true });

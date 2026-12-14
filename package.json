@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && npm run build:simulator -- dist/simulador",
     "deploy": "gh-pages -d dist",
     "build:simulator": "node scripts/build-simulator.mjs",
     "test": "npm run build:simulator && npm run test:simulador && npm run test:lector",
