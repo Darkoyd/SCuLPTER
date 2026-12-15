@@ -42,7 +42,8 @@ object Parser:
         val operator = advance()
         val first = expression()
         
-        if (!check(TokenType.ENTER) && !check(TokenType.EOF)) {
+        // check() is always false at EOF, so test isAtEnd() directly.
+        if (!check(TokenType.ENTER) && !isAtEnd()) {
           val second = if (peek().tokenType == TokenType.NUMBER || 
                            peek().tokenType == TokenType.NUM_NEG || 
                            peek().tokenType == TokenType.NIL) {

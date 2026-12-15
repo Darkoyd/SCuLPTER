@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,17 +19,57 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - uses: VirtusLab/scala-cli-setup@v1
         with:
-          scala-cli-version: 1.16.0
+          scala-cli-version: 1.19.0
+      - run: npm ci
       - name: Compilar el intérprete de Scala
         run: npm run build:simulator
       - name: Pruebas del simulador
         run: npm run test:simulador
       - name: Pruebas del lector
+        # The full requirements.txt adds torch and ultralytics. The tests do not need them.
         run: |
           python3 -m pip install numpy opencv-python-headless "websockets>=12" pytest
           npm run test:lector
+
+  # This job publishes the site and the simulator to the gh-pages branch. It runs only after the tests pass on main.
+  desplegar:
+    needs: pruebas
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: despliegue
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - uses: VirtusLab/scala-cli-setup@v1
+        with:
+          scala-cli-version: 1.19.0
+      - run: npm ci
+      - name: Publicar en gh-pages
+        # npm run deploy runs predeploy first: the Vite site, then the simulator in dist/simulador.
+        # gh-pages pushes from its own clone, so the token must be in the remote URL.
+        run: >-
+          npm run deploy --
+          -u "github-actions[bot] <41898341+github-actions[bot]@users.noreply.github.com>"
+          -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

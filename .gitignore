@@ -19,6 +19,7 @@ __pycache__/
 .DS_Store
 
 simulador/generado/
+simulador/vendor/
 simulador/capturas/
 
 lector/datos/
