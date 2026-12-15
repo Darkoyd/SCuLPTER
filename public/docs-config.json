@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-21T06:09:09.079Z",
+  "generated": "2026-12-14T21:31:30.915Z",
   "sections": [
     {
       "id": "introduction",
@@ -994,6 +994,362 @@
             {
               "id": "research",
               "title": "Research",
+              "level": 2,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-simulator",
+      "title": "The Simulator",
+      "filename": "09-the-simulator.md",
+      "order": 9,
+      "headers": [
+        {
+          "level": 1,
+          "title": "The Simulator",
+          "id": "the-simulator"
+        },
+        {
+          "level": 2,
+          "title": "Building in 3D",
+          "id": "building-in-3d"
+        },
+        {
+          "level": 3,
+          "title": "Real pieces, digital copies",
+          "id": "real-pieces-digital-copies"
+        },
+        {
+          "level": 3,
+          "title": "Snapping, millimetre by millimetre",
+          "id": "snapping-millimetre-by-millimetre"
+        },
+        {
+          "level": 3,
+          "title": "Let it fall",
+          "id": "let-it-fall"
+        },
+        {
+          "level": 2,
+          "title": "Inside the simulator",
+          "id": "inside-the-simulator"
+        },
+        {
+          "level": 3,
+          "title": "The assembly",
+          "id": "the-assembly"
+        },
+        {
+          "level": 3,
+          "title": "One instruction, many shapes",
+          "id": "one-instruction-many-shapes"
+        },
+        {
+          "level": 3,
+          "title": "Off the main thread",
+          "id": "off-the-main-thread"
+        },
+        {
+          "level": 2,
+          "title": "Step by step",
+          "id": "step-by-step"
+        },
+        {
+          "level": 3,
+          "title": "Who catches each mistake",
+          "id": "who-catches-each-mistake"
+        },
+        {
+          "level": 2,
+          "title": "Examples",
+          "id": "examples"
+        },
+        {
+          "level": 2,
+          "title": "Run it on your computer",
+          "id": "run-it-on-your-computer"
+        }
+      ],
+      "navigation": [
+        {
+          "id": "the-simulator",
+          "title": "The Simulator",
+          "level": 1,
+          "children": [
+            {
+              "id": "building-in-3d",
+              "title": "Building in 3D",
+              "level": 2,
+              "children": [
+                {
+                  "id": "real-pieces-digital-copies",
+                  "title": "Real pieces, digital copies",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "snapping-millimetre-by-millimetre",
+                  "title": "Snapping, millimetre by millimetre",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "let-it-fall",
+                  "title": "Let it fall",
+                  "level": 3,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "inside-the-simulator",
+              "title": "Inside the simulator",
+              "level": 2,
+              "children": [
+                {
+                  "id": "the-assembly",
+                  "title": "The assembly",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "one-instruction-many-shapes",
+                  "title": "One instruction, many shapes",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "off-the-main-thread",
+                  "title": "Off the main thread",
+                  "level": 3,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "step-by-step",
+              "title": "Step by step",
+              "level": 2,
+              "children": [
+                {
+                  "id": "who-catches-each-mistake",
+                  "title": "Who catches each mistake",
+                  "level": 3,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "examples",
+              "title": "Examples",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "run-it-on-your-computer",
+              "title": "Run it on your computer",
+              "level": 2,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-sculptures",
+      "title": "Reading Sculptures",
+      "filename": "10-reading-sculptures.md",
+      "order": 10,
+      "headers": [
+        {
+          "level": 1,
+          "title": "Reading Sculptures",
+          "id": "reading-sculptures"
+        },
+        {
+          "level": 2,
+          "title": "The pipeline",
+          "id": "the-pipeline"
+        },
+        {
+          "level": 2,
+          "title": "Always the newest frame",
+          "id": "always-the-newest-frame"
+        },
+        {
+          "level": 2,
+          "title": "Finding the pieces",
+          "id": "finding-the-pieces"
+        },
+        {
+          "level": 2,
+          "title": "From boxes to instructions",
+          "id": "from-boxes-to-instructions"
+        },
+        {
+          "level": 2,
+          "title": "Naming every tile",
+          "id": "naming-every-tile"
+        },
+        {
+          "level": 2,
+          "title": "Voting",
+          "id": "voting"
+        },
+        {
+          "level": 3,
+          "title": "Lining up the readings",
+          "id": "lining-up-the-readings"
+        },
+        {
+          "level": 3,
+          "title": "Counting the votes",
+          "id": "counting-the-votes"
+        },
+        {
+          "level": 3,
+          "title": "The language corrects the vision",
+          "id": "the-language-corrects-the-vision"
+        },
+        {
+          "level": 3,
+          "title": "Eight seconds of memory",
+          "id": "eight-seconds-of-memory"
+        },
+        {
+          "level": 2,
+          "title": "Stable, and only when it changes",
+          "id": "stable-and-only-when-it-changes"
+        },
+        {
+          "level": 2,
+          "title": "Why these data structures",
+          "id": "why-these-data-structures"
+        },
+        {
+          "level": 2,
+          "title": "How it learned",
+          "id": "how-it-learned"
+        },
+        {
+          "level": 2,
+          "title": "How well it reads",
+          "id": "how-well-it-reads"
+        },
+        {
+          "level": 2,
+          "title": "What we learned",
+          "id": "what-we-learned"
+        },
+        {
+          "level": 2,
+          "title": "Try it yourself",
+          "id": "try-it-yourself"
+        }
+      ],
+      "navigation": [
+        {
+          "id": "reading-sculptures",
+          "title": "Reading Sculptures",
+          "level": 1,
+          "children": [
+            {
+              "id": "the-pipeline",
+              "title": "The pipeline",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "always-the-newest-frame",
+              "title": "Always the newest frame",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "finding-the-pieces",
+              "title": "Finding the pieces",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "from-boxes-to-instructions",
+              "title": "From boxes to instructions",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "naming-every-tile",
+              "title": "Naming every tile",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "voting",
+              "title": "Voting",
+              "level": 2,
+              "children": [
+                {
+                  "id": "lining-up-the-readings",
+                  "title": "Lining up the readings",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "counting-the-votes",
+                  "title": "Counting the votes",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "the-language-corrects-the-vision",
+                  "title": "The language corrects the vision",
+                  "level": 3,
+                  "children": []
+                },
+                {
+                  "id": "eight-seconds-of-memory",
+                  "title": "Eight seconds of memory",
+                  "level": 3,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "stable-and-only-when-it-changes",
+              "title": "Stable, and only when it changes",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "why-these-data-structures",
+              "title": "Why these data structures",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "how-it-learned",
+              "title": "How it learned",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "how-well-it-reads",
+              "title": "How well it reads",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "what-we-learned",
+              "title": "What we learned",
+              "level": 2,
+              "children": []
+            },
+            {
+              "id": "try-it-yourself",
+              "title": "Try it yourself",
               "level": 2,
               "children": []
             }

@@ -1,17 +1,30 @@
-# sbt target folders
 target/
+.metals
+.bsp
+.bloop
+.scala-build/
 
-# eclipse project files
 /.settings
 /.classpath
 /.project
-.metals
-.bsp
 .vscode
-.bloop
-node_modules/
 
-# Deploy artifacts
+node_modules/
 dist/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.DS_Store
+
+simulador/generado/
+simulador/vendor/
+simulador/capturas/
+
+lector/datos/
+lector/modelos/
+runs/
+
 
 CLAUDE.md
