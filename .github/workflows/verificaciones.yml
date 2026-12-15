@@ -67,9 +67,10 @@ jobs:
       - name: Publicar en gh-pages
         # npm run deploy runs predeploy first: the Vite site, then the simulator in dist/simulador.
         # gh-pages pushes from its own clone, so the token must be in the remote URL.
-        run: >-
-          npm run deploy --
-          -u "github-actions[bot] <41898341+github-actions[bot]@users.noreply.github.com>"
-          -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+        # gh-pages cannot parse "[bot]" in its -u option, so git config sets the identity.
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          npm run deploy -- -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
