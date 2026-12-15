@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Simulador 3D SCuLPT</title>
+<link rel="stylesheet" href="estilos/estilos.css?v=2" />
+<link rel="stylesheet" href="estilos/vistas.css" />
+</head>
+<body>
+<div id="escena">
+  <div id="aviso" role="status">Elige una operación para empezar.</div>
+  <div id="ayuda">Arrastra un bloque a la mesa y encaja sus fichas. Prueba <code>PUSH a 5</code> · <code>PUSH a 10</code> · <code>ADD a</code>, que deja <code>a</code> en 15.</div>
+  <button class="accion" id="encuadrar">Ver toda la mesa</button>
+  <button class="accion mesa-solo" id="ver-consola" aria-pressed="false" aria-controls="consola">Ver consola</button>
+  <button class="accion" id="ver-sonido" aria-pressed="true">Sonidos</button>
+  <section id="consola" class="mesa-solo" hidden aria-label="Consola del intérprete">
+    <div class="consola-cabecera">Consola<button class="accion" id="limpiar-consola">Limpiar</button></div>
+    <div id="consola-lineas" role="log" aria-live="polite"></div>
+  </section>
+  <div id="controles-gravedad"><button class="accion" id="ver-gravedad" aria-pressed="false">Ver con gravedad</button><button class="accion" id="repetir-gravedad" hidden>Repetir caída</button></div>
+  <div id="marco-seleccion" hidden>
+    <span class="tirador ne"></span><span class="tirador no"></span>
+    <span class="tirador se"></span><span class="tirador so"></span>
+    <span class="etiqueta-seleccion" id="etiqueta-seleccion"></span>
+  </div>
+</div>
+
+<div id="paleta" class="panel">
+  <div class="app-nombre">Simulador 3D SCuLPT</div>
+  <div class="pages">
+    <h2>Páginas</h2>
+    <button class="pg on" id="pagina-mesa"><span class="marca">✓</span>Mesa</button>
+    <button class="pg" id="pagina-ejecucion"><span class="marca"></span>Ejecución</button>
+    <button class="pg" id="pagina-ejemplos"><span class="marca"></span>Ejemplos</button>
+  </div>
+  <div class="layers">
+    <h2>Programa</h2>
+    <div id="lista-programa"></div>
+    <div id="vacio" class="nota" style="padding: 0 16px">Elige una operación y encaja sus parámetros.</div>
+  </div>
+</div>
+
+<div class="barra mesa-solo">
+  <button class="accion" id="nuevo-parametro">+ Parámetro</button>
+  <div class="pieza-paleta fijacion" data-fijacion="cuna">Cuña</div>
+  <div class="barra-div"></div>
+  <div class="pieza-paleta bin" data-token="PUSH">PUSH</div>
+  <div class="pieza-paleta bin" data-token="MOV">MOV</div>
+  <div class="barra-div"></div>
+  <div class="pieza-paleta una" data-token="POP">POP</div>
+  <div class="pieza-paleta una" data-token="DUP">DUP</div>
+  <div class="pieza-paleta una" data-token="NEG">NEG</div>
+  <div class="pieza-paleta una" data-token="?">?</div>
+  <div class="pieza-paleta una" data-token="JMP">JMP</div>
+  <div class="pieza-paleta una" data-token="CMP">CMP</div>
+  <div class="barra-div"></div>
+  <select id="capacidad-mixtas" aria-label="Tamaño de bloque">
+    <option value="1">1 parámetro</option>
+    <option value="2">2 parámetros</option>
+  </select>
+  <div class="pieza-paleta ari" data-token="ADD">ADD</div>
+  <div class="pieza-paleta ari" data-token="SUB">SUB</div>
+  <div class="pieza-paleta ari" data-token="MUL">MUL</div>
+  <div class="pieza-paleta ari" data-token="DIV">DIV</div>
+  <div class="pieza-paleta ari" data-token="MOD">MOD</div>
+</div>
+
+<div id="panel" class="panel">
+  <div id="panel-ejecucion" hidden>
+    <div class="sec"><div class="sec-head">Siguiente instrucción</div><div id="ej-instruccion" class="fld"></div><p id="ej-estado" class="nota" role="status"></p><p id="ej-origen" class="nota"></p></div>
+    <div class="sec"><div class="sec-head">Traza</div><div class="tabla-traza"><table id="ej-traza"></table></div><p id="ej-traza-nota" class="nota"></p></div>
+    <div class="sec"><div class="sec-head">Valor vacío</div><p class="nota">El valor vacío se representa con #. Por ejemplo, dividir por cero lo produce. La aritmética con # detiene la ejecución; ? también salta cuando encuentra #.</p></div>
+  </div>
+  <div class="sec mesa-solo">
+    <div class="sec-head">Cámaras</div>
+    <label id="interruptor-camara" class="toggle-row">
+      Leer desde las cámaras
+      <input type="checkbox" id="camara-activa" />
+      <span class="toggle"></span>
+    </label>
+    <div id="estado-camara" class="desconectado">Inicia el lector con python3 -m lector.</div>
+    <form id="agregar-camara" hidden>
+      <input id="origen-camara" autocomplete="off" spellcheck="false" placeholder="IP del celular" aria-label="IP o dirección de la cámara" />
+      <button class="accion">Agregar</button>
+    </form>
+    <div id="vistas-camara" class="grande"></div>
+  </div>
+  <div class="sec mesa-solo" id="sec-seleccion" hidden>
+    <div id="seleccion"></div>
+  </div>
+  <div class="sec mesa-solo" id="sec-editor-codigo">
+    <div class="sec-head">Editor SCuLPT</div>
+    <label class="editor-etiqueta" for="editor-codigo-texto">Entrada</label>
+    <textarea id="editor-codigo-texto" rows="10" spellcheck="false" placeholder="PUSH a 3" aria-describedby="editor-codigo-estado"></textarea>
+    <div class="editor-acciones">
+      <button class="accion" id="editor-limpiar">Limpiar</button>
+      <button class="accion" id="editor-lex">Lex</button>
+      <button class="accion" id="editor-parse">Parse</button>
+      <button class="accion primaria" id="editor-construir">Construir bloques</button>
+    </div>
+    <button class="editor-enlace" id="editor-desde-mesa">Copiar texto de la mesa al editor</button>
+    <p id="editor-codigo-estado" class="nota" role="status">Escribe un programa, por ejemplo PUSH a 3.</p>
+    <details class="editor-salida"><summary>Salida del lexer</summary><pre id="editor-lexemas">Haz clic en Lex.</pre></details>
+    <details class="editor-salida"><summary>Salida del parser</summary><pre id="editor-arbol">Haz clic en Parse.</pre></details>
+    <div class="sec-head editor-pasos-titulo">Intérprete</div>
+    <div class="editor-acciones">
+      <button class="accion" id="editor-reiniciar">Reiniciar</button>
+      <button class="accion" id="editor-atras">Atrás</button>
+      <button class="accion primaria" id="editor-siguiente">Siguiente paso</button>
+      <button class="accion" id="editor-todo">Ejecutar todo</button>
+    </div>
+    <p class="nota">Las pilas y el paso actual aparecen en “Paso a paso” debajo.</p>
+  </div>
+  <div class="sec mesa-solo">
+    <div class="sec-head">Texto SCuLPT</div>
+    <div id="codigo-generado"></div>
+    <div id="alias"></div>
+  </div>
+  <div class="sec mesa-solo">
+    <div class="sec-head">Intérprete</div>
+    <div id="resultado"></div>
+  </div>
+  <div class="sec mesa-solo" id="sec-seguimiento">
+    <div class="sec-head">Paso a paso<span id="mesa-contador" aria-live="polite"></span></div>
+    <div id="mesa-instruccion" class="fld"></div>
+    <p id="mesa-estado" class="nota" role="status"></p>
+    <div id="mesa-pilas"></div>
+    <button class="accion" id="mesa-ver-ejecucion">Abrir ejecución</button>
+  </div>
+</div>
+
+<section id="pilas-ejecucion" hidden aria-label="Pilas de la ejecución"><h2>Pilas</h2><div id="torres"></div></section>
+<div id="barra-ejecucion" class="barra" hidden>
+  <button class="accion" id="ej-reiniciar">Reiniciar</button>
+  <button class="accion" id="ej-atras">Atrás</button>
+  <button class="accion primaria" id="ej-siguiente">Siguiente paso</button>
+  <button class="accion" id="ej-todo">Ejecutar todo</button>
+  <span id="ej-contador" aria-live="polite">Paso 0</span>
+</div>
+<dialog id="editor-parametro">
+  <form id="form-parametro">
+    <h2>Parámetro</h2>
+    <label>Contenido
+      <select id="tipo-parametro">
+        <option value="etiqueta">Etiqueta de pila</option>
+        <option value="numero">Valor numérico</option>
+        <option value="nil">Valor vacío (nil)</option>
+      </select>
+    </label>
+    <label><span id="nombre-campo">Etiqueta o nombre del dibujo</span><input id="texto-parametro" autocomplete="off" placeholder="a, ★, círculo…" required /></label>
+    <p id="ayuda-identidad">Usa el mismo nombre para las fichas de una misma pila.</p>
+    <div id="zona-dibujo">
+      <canvas id="dibujo" width="512" height="512" aria-label="Dibujo libre del parámetro"></canvas>
+      <button type="button" id="limpiar-dibujo" class="accion">Borrar dibujo</button>
+    </div>
+    <p id="error-parametro" role="alert"></p>
+    <div class="acciones-dialogo">
+      <button type="button" id="cancelar-parametro" class="accion">Cancelar</button>
+      <button type="submit" class="accion primaria">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<main id="vistas" hidden></main>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+<script type="module" src="src/app.js?v=2"></script>
+</body>
+</html>
