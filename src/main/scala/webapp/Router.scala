@@ -1,7 +1,7 @@
 package webapp
 
 import com.raquo.laminar.api.L.{*, given}
-import webapp.pages.{HomePage, DocumentationPage, ExamplesPage, GitHubPage}
+import webapp.pages.{HomePage, DocumentationPage, ExamplesPage, GitHubPage, SimulatorPage}
 import webapp.components.IDE
 import org.scalajs.dom
 import scala.scalajs.js
@@ -9,6 +9,7 @@ import scala.scalajs.js
 sealed trait Route
 case object HomeRoute extends Route
 case object SculpterRoute extends Route
+case object SimulatorRoute extends Route
 case class DocumentationRoute(section: String = "introduction", subsection: Option[String] = None) extends Route
 case object ExamplesRoute extends Route
 case object GitHubRoute extends Route
@@ -25,6 +26,7 @@ object Router:
         segments.headOption.getOrElse("") match {
             case "" | "home" => HomeRoute
             case "sculpter" => SculpterRoute
+            case "simulator" => SimulatorRoute
             case "documentation" =>
                 val section = segments.lift(1).getOrElse("introduction")
                 val subsection = segments.lift(2)
@@ -39,6 +41,7 @@ object Router:
         val path = route match {
             case HomeRoute => ""
             case SculpterRoute => "/sculpter"
+            case SimulatorRoute => "/simulator"
             case DocumentationRoute(section, subsection) =>
                 subsection match {
                     case Some(sub) => s"/documentation/$section/$sub"
@@ -70,6 +73,7 @@ object Router:
         val route = pageName.toLowerCase match {
             case "home" => HomeRoute
             case "sculpter" => SculpterRoute
+            case "simulator" => SimulatorRoute
             case "documentation" => DocumentationRoute()
             case "examples" => ExamplesRoute
             case "github" => GitHubRoute
@@ -103,6 +107,7 @@ object Router:
             child <-- currentRoute.map {
                 case HomeRoute => HomePage.render()
                 case SculpterRoute => IDE.appElement()
+                case SimulatorRoute => SimulatorPage.render()
                 case DocumentationRoute(section, subsection) => DocumentationPage.render(section, subsection)
                 case ExamplesRoute => ExamplesPage.render()
                 case GitHubRoute => GitHubPage.render()

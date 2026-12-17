@@ -9,6 +9,7 @@ object Layout:
         (currentRoute, targetRoute) match {
             case (webapp.HomeRoute, webapp.HomeRoute) => true
             case (webapp.SculpterRoute, webapp.SculpterRoute) => true
+            case (webapp.SimulatorRoute, webapp.SimulatorRoute) => true
             case (webapp.DocumentationRoute(_, _), webapp.DocumentationRoute(_, _)) => true
             case (webapp.ExamplesRoute, webapp.ExamplesRoute) => true
             case (webapp.GitHubRoute, webapp.GitHubRoute) => true
@@ -40,6 +41,14 @@ object Layout:
                         if (isRouteActive(route, webapp.SculpterRoute)) "nav-link active" else "nav-link"
                     ),
                     onClick.preventDefault --> (_ => Router.navigateTo("sculpter"))
+                ),
+                a(
+                    "Simulator",
+                    href := "#",
+                    className <-- Router.currentRoute.map(route =>
+                        if (isRouteActive(route, webapp.SimulatorRoute)) "nav-link active" else "nav-link"
+                    ),
+                    onClick.preventDefault --> (_ => Router.navigateTo("simulator"))
                 ),
                 a(
                     "Documentation",
