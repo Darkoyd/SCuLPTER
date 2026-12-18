@@ -181,3 +181,24 @@ textarea {
     padding: 1rem;
   }
 }
+/* The simulator tab fills the viewport below the navbar, at full width. */
+.app-layout:has(.simulator-frame) {
+  height: 100vh;
+}
+
+.main-content:has(.simulator-frame) {
+  max-width: none;
+  padding: 0;
+  display: flex;
+  min-height: 0;
+}
+
+.main-content:has(.simulator-frame) > div {
+  flex: 1;
+  display: flex;
+}
+
+.simulator-frame {
+  flex: 1;
+  border: 0;
+}
